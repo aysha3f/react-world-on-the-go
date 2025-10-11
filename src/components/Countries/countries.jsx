@@ -1,18 +1,26 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import Country from '../Country/Country';
 import './countries.css'
 
 const Countries = ({countriesPromise}) => {
-   const countries = use(countriesPromise);
+  const [VisitedCountries, setVisitedCountries] = useState([])
+  
+    const countries = use(countriesPromise);
 
-   
+   const handleVisitedCountries = (country) => {
+    console.log('country visited clicked to be added', country);
+   }
    
     return (
         <div>
             <h1>Traveling Countries: {countries.length}</h1>
+            <h3>Traveled so far: </h3>
         <div  className='countries'>
              {
-                countries.map(country => <Country key={country.name.common}country={country}></Country>)
+                countries.map(country => <Country 
+                    key={country.name.common}
+                    handleVisitedCountries={handleVisitedCountries}
+                    country={country}></Country>)
             }
         </div>
         </div>
