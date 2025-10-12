@@ -26,12 +26,12 @@ const handleVisitedFlag = (flag) => {
             <h3>Traveled so far: {VisitedCountries.length}</h3>
            <div className='visited-flags-container'>
             {
-                visitedFlags.map(flag => <img src={flag}></img>)
+                visitedFlags.map((flag, index) => <img key={index} src={flag}></img>)
             }
            </div>
             <ol>
                 {
-                 VisitedCountries.map(country => <li>{country.name.common}</li>)   
+                 VisitedCountries.map(country => <li key={country.name.common}>{country.name.common}</li>)   
                 }
             </ol>
         <div  className='countries'>
