@@ -3,9 +3,16 @@ import Country from '../Country/Country';
 import './countries.css'
 
 const Countries = ({countriesPromise}) => {
-  const [VisitedCountries, setVisitedCountries] = useState([])
+  const [VisitedCountries, setVisitedCountries] = useState([]);
+  const [visitedFlags, setVisitedFlags] = useState([]);
   
     const countries = use(countriesPromise);
+
+const handleVisitedFlag = (flag) => {
+    const newVisitedFlags = [...visitedFlags, flag];
+    setVisitedFlags(newVisitedFlags);
+}
+
 
    const handleVisitedCountries = (country) => {
     console.log('country visited clicked to be added', country);
@@ -17,6 +24,11 @@ const Countries = ({countriesPromise}) => {
         <div>
             <h1>Traveling Countries: {countries.length}</h1>
             <h3>Traveled so far: {VisitedCountries.length}</h3>
+           <div className='visited-flags-container'>
+            {
+                visitedFlags.map(flag => <img src={flag}></img>)
+            }
+           </div>
             <ol>
                 {
                  VisitedCountries.map(country => <li>{country.name.common}</li>)   
@@ -27,6 +39,7 @@ const Countries = ({countriesPromise}) => {
                 countries.map(country => <Country 
                     key={country.name.common}
                     handleVisitedCountries={handleVisitedCountries}
+                    handleVisitedFlag ={handleVisitedFlag}
                     country={country}></Country>)
             }
         </div>
