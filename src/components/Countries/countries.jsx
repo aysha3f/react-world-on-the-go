@@ -22,7 +22,7 @@ const handleVisitedFlag = (flag) => {
    
     return (
         <div>
-            <h1>Traveling Countries: {countries.length}</h1>
+            <h1>You & Me My Traveling Countries: {countries.length}</h1>
             <h3>Traveled so far: {VisitedCountries.length}</h3>
            <div className='visited-flags-container'>
             {
